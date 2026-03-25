@@ -1,5 +1,6 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
+// LagoonHub CRM - Prisma Schema
+// Sprint 2: Data Language & Core Schema
+// 21 Models, 17 Enums
 
 generator client {
   provider = "prisma-client"
@@ -10,11 +11,594 @@ datasource db {
   provider = "sqlite"
 }
 
-// Example model for initial migration
+// =============================================================================
+// ENUMS
+// =============================================================================
+
+enum EntityType {
+  Company
+  Individual
+}
+
+enum PreferredChannel {
+  Teams
+  Telegram
+  WhatsApp
+  Email
+  Other
+}
+
+enum ComplianceStatus {
+  Allowed
+  Restricted
+  Blocked
+}
+
+enum RoleType {
+  Lead
+  Publisher
+  Advertiser
+  Network
+  Seller
+  Buyer
+  ServiceProvider
+  Internal
+}
+
+enum NeedStatus {
+  Open
+  Matched
+  Converted
+  Closed
+}
+
+enum MatchStatus {
+  Suggested
+  Reviewed
+  Accepted
+  Rejected
+}
+
+enum RelationshipType {
+  WorksWith
+  SimilarTo
+  Recommended
+  Avoid
+  SupplierOf
+  ClientOf
+}
+
+enum OpportunityType {
+  AffiliateOffer
+  IO
+  ServiceDeal
+  Partnership
+  OneTime
+}
+
+enum OpportunityStatus {
+  Lead
+  Negotiation
+  Active
+  Paused
+  Closed
+}
+
+enum AgreementStatus {
+  None
+  Proposal
+  Signed
+}
+
+enum ActivityStatus {
+  Active
+  Inactive
+}
+
+enum FinancialStatus {
+  Receivable
+  Payable
+  Settled
+  Mixed
+}
+
+enum AllocationStatus {
+  New
+  Testing
+  Live
+  Paused
+  Closed
+}
+
+enum InteractionType {
+  Call
+  Meeting
+  Conference
+  Warning
+  Compliment
+  Issue
+  FollowUp
+}
+
+enum FinanceRecordType {
+  IncomingPayment
+  OutgoingPayout
+}
+
+enum PaymentStatus {
+  Expected
+  Received
+  Allocated
+  Ready
+  Paid
+  OnHold
+}
+
+enum DocumentType {
+  Contract
+  IO
+  Invoice
+  Proof
+  Other
+}
+
+enum TaskStatus {
+  Todo
+  InProgress
+  Done
+  Cancelled
+}
+
+enum AssetType {
+  URL
+  Domain
+  Lander
+  Redirector
+  Feed
+  Other
+}
+
+enum SourceType {
+  GoogleSheet
+  CSV
+  API
+  Gmail
+  Manual
+  Other
+}
+
+enum ParsedStatus {
+  Pending
+  Parsed
+  Failed
+  Skipped
+}
+
+enum UserRole {
+  Admin
+  Operator
+  Finance
+  Viewer
+}
+
+// =============================================================================
+// IDENTITY MODELS
+// =============================================================================
+
+/// Entity - The root object representing companies or individuals
+model Entity {
+  id                String           @id @default(cuid())
+  legalName         String
+  displayName       String
+  entityType        EntityType
+  website           String?
+  country           String?
+  activeBusiness    Boolean          @default(true)
+  preferredChannel  PreferredChannel
+  teamsGroupUrl     String?
+  complianceStatus  ComplianceStatus
+  reliabilityScore  Int?
+  opportunityRank   Int?
+  generalNotes      String?
+  externalKey       String?          @unique
+  publisherId       String?
+  advertiserId      String?
+  createdAt         DateTime         @default(now())
+  updatedAt         DateTime         @updatedAt
+
+  // Relations
+  roles                        EntityRole[]
+  contacts                     Contact[]
+  capabilities                 Capability[]
+  needs                        Need[]
+  opportunitiesAsAdvertiser    Opportunity[]        @relation("AdvertiserEntity")
+  opportunitiesAsPublisher     Opportunity[]        @relation("PublisherEntity")
+  allocationsAsAdvertiser      Allocation[]         @relation("AdvertiserAllocation")
+  allocationsAsPublisher       Allocation[]         @relation("PublisherAllocation")
+  interactions                 Interaction[]
+  notes                        Note[]
+  financeRecords               FinanceRecord[]
+  documents                    Document[]
+  tasks                        Task[]
+  assets                       Asset[]
+  signedAgreements             SignedAgreement[]
+  rawImportRows                RawImportRow[]
+  entityRelationshipsAsSource  EntityRelationship[] @relation("SourceEntity")
+  entityRelationshipsAsTarget  EntityRelationship[] @relation("TargetEntity")
+  matchSuggestionsAsSource     MatchSuggestion[]    @relation("SourceMatchEntity")
+  matchSuggestionsAsTarget     MatchSuggestion[]    @relation("TargetMatchEntity")
+}
+
+/// EntityRole - Roles assigned to an entity (e.g., Publisher, Advertiser)
+model EntityRole {
+  id        String   @id @default(cuid())
+  entityId  String
+  role      RoleType
+  createdAt DateTime @default(now())
+
+  entity Entity @relation(fields: [entityId], references: [id], onDelete: Cascade)
+
+  @@unique([entityId, role])
+}
+
+/// Contact - Contact persons for an entity
+model Contact {
+  id             String   @id @default(cuid())
+  entityId       String
+  fullName       String
+  title          String?
+  email          String?
+  phone          String?
+  telegramHandle String?
+  whatsappNumber String?
+  isPrimary      Boolean  @default(false)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  entity Entity @relation(fields: [entityId], references: [id], onDelete: Cascade)
+}
+
+// =============================================================================
+// RELATIONSHIP INTEL MODELS
+// =============================================================================
+
+/// Capability - What an entity can offer (GEO, Vertical, TrafficType, etc.)
+model Capability {
+  id          String   @id @default(cuid())
+  entityId    String
+  categoryKey String // GEO, Vertical, TrafficType, Volume, Service, Integration, Compliance, FeedType
+  value       String
+  notes       String?
+  createdAt   DateTime @default(now())
+
+  entity Entity @relation(fields: [entityId], references: [id], onDelete: Cascade)
+}
+
+/// Need - What an entity is looking for
+model Need {
+  id                  String     @id @default(cuid())
+  entityId            String
+  categoryKey         String
+  value               String
+  needStatus          NeedStatus @default(Open)
+  linkedOpportunityId String?
+  createdAt           DateTime   @default(now())
+  updatedAt           DateTime   @updatedAt
+
+  entity            Entity       @relation(fields: [entityId], references: [id], onDelete: Cascade)
+  linkedOpportunity Opportunity? @relation(fields: [linkedOpportunityId], references: [id], onDelete: SetNull)
+}
+
+/// MatchSuggestion - AI or manual match suggestions between entities
+model MatchSuggestion {
+  id             String      @id @default(cuid())
+  sourceEntityId String
+  targetEntityId String
+  reason         String
+  score          Int?
+  status         MatchStatus @default(Suggested)
+  notes          String?
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+
+  sourceEntity Entity @relation("SourceMatchEntity", fields: [sourceEntityId], references: [id], onDelete: Cascade)
+  targetEntity Entity @relation("TargetMatchEntity", fields: [targetEntityId], references: [id], onDelete: Cascade)
+}
+
+/// EntityRelationship - Relationships between entities
+model EntityRelationship {
+  id               String           @id @default(cuid())
+  sourceEntityId   String
+  targetEntityId   String
+  relationshipType RelationshipType
+  confidenceScore  Int?
+  notes            String?
+  createdAt        DateTime         @default(now())
+
+  sourceEntity Entity @relation("SourceEntity", fields: [sourceEntityId], references: [id], onDelete: Cascade)
+  targetEntity Entity @relation("TargetEntity", fields: [targetEntityId], references: [id], onDelete: Cascade)
+}
+
+// =============================================================================
+// DEALS MODELS
+// =============================================================================
+
+/// Opportunity - A deal or partnership opportunity
+model Opportunity {
+  id                 String            @id @default(cuid())
+  name               String
+  type               OpportunityType
+  status             OpportunityStatus @default(Lead)
+  agreementStatus    AgreementStatus   @default(None)
+  activityStatus     ActivityStatus    @default(Active)
+  financialStatus    FinancialStatus   @default(Receivable)
+  advertiserEntityId String?
+  publisherEntityId  String?
+  ownerUserId        String?
+  externalKey        String?           @unique
+  createdAt          DateTime          @default(now())
+  updatedAt          DateTime          @updatedAt
+
+  advertiserEntity Entity?          @relation("AdvertiserEntity", fields: [advertiserEntityId], references: [id], onDelete: SetNull)
+  publisherEntity  Entity?          @relation("PublisherEntity", fields: [publisherEntityId], references: [id], onDelete: SetNull)
+  ownerUser        User?            @relation(fields: [ownerUserId], references: [id], onDelete: SetNull)
+  terms            OpportunityTerm[]
+  allocations      Allocation[]
+  linkedNeeds      Need[]
+  notes            Note[]
+  documents        Document[]
+  tasks            Task[]
+}
+
+/// OpportunityTerm - Key-value terms for an opportunity
+model OpportunityTerm {
+  id            String   @id @default(cuid())
+  opportunityId String
+  key           String
+  value         String
+  createdAt     DateTime @default(now())
+
+  opportunity Opportunity @relation(fields: [opportunityId], references: [id], onDelete: Cascade)
+}
+
+/// Allocation - Traffic allocation between advertiser and publisher
+model Allocation {
+  id                     String           @id @default(cuid())
+  opportunityId          String
+  advertiserEntityId     String
+  publisherEntityId      String
+  status                 AllocationStatus @default(New)
+  liveSince              DateTime?
+  revsharePercent        Float?
+  manualApprovalRequired Boolean          @default(false)
+  externalDashboardUrl   String?
+  revenueToday           Float?
+  revenueMTD             Float?
+  searchesMTD            Float?
+  statsLastUpdatedAt     DateTime?
+  feedId                 String?          @unique
+  externalKey            String?          @unique
+  createdAt              DateTime         @default(now())
+  updatedAt              DateTime         @updatedAt
+
+  opportunity        Opportunity               @relation(fields: [opportunityId], references: [id], onDelete: Cascade)
+  advertiserEntity   Entity                    @relation("AdvertiserAllocation", fields: [advertiserEntityId], references: [id], onDelete: Cascade)
+  publisherEntity    Entity                    @relation("PublisherAllocation", fields: [publisherEntityId], references: [id], onDelete: Cascade)
+  interactions       Interaction[]
+  notes              Note[]
+  financeAllocations FinanceRecordAllocation[]
+  tasks              Task[]
+  assets             Asset[]
+}
+
+// =============================================================================
+// FINANCE MODELS
+// =============================================================================
+
+/// FinanceRecord - Payment records (incoming or outgoing)
+model FinanceRecord {
+  id                 String            @id @default(cuid())
+  recordType         FinanceRecordType
+  entityId           String
+  amount             Float
+  currency           String            @default("USD")
+  periodLabel        String?
+  status             PaymentStatus     @default(Expected)
+  thresholdReached   Boolean           @default(false)
+  overrideThreshold  Boolean           @default(false)
+  receivedOrPaidAt   DateTime?
+  notes              String?
+  actionNotes        String?
+  communicationNotes String?
+  isAttentionNeeded  Boolean           @default(false)
+  carryoverFromId    String?
+  externalKey        String?           @unique
+  createdAt          DateTime          @default(now())
+  updatedAt          DateTime          @updatedAt
+
+  entity          Entity                    @relation(fields: [entityId], references: [id], onDelete: Cascade)
+  carryoverFrom   FinanceRecord?            @relation("CarryoverChain", fields: [carryoverFromId], references: [id], onDelete: SetNull)
+  carryoverTo     FinanceRecord[]           @relation("CarryoverChain")
+  allocations     FinanceRecordAllocation[]
+  lines           FinanceLine[]
+  documents       Document[]
+}
+
+/// FinanceRecordAllocation - Many-to-many join between FinanceRecord and Allocation
+model FinanceRecordAllocation {
+  id              String   @id @default(cuid())
+  financeRecordId String
+  allocationId    String
+  amount          Float?
+  notes           String?
+  createdAt       DateTime @default(now())
+
+  financeRecord FinanceRecord @relation(fields: [financeRecordId], references: [id], onDelete: Cascade)
+  allocation    Allocation    @relation(fields: [allocationId], references: [id], onDelete: Cascade)
+
+  @@unique([financeRecordId, allocationId])
+}
+
+/// FinanceLine - Line items within a finance record
+model FinanceLine {
+  id              String    @id @default(cuid())
+  financeRecordId String
+  searchChannel   String?
+  lineDate        DateTime?
+  revenue         Float
+  publisherShare  Float?
+  companyShare    Float?
+  createdAt       DateTime  @default(now())
+
+  financeRecord FinanceRecord @relation(fields: [financeRecordId], references: [id], onDelete: Cascade)
+}
+
+// =============================================================================
+// COMMUNICATION & DOCS MODELS
+// =============================================================================
+
+/// Interaction - Communications and events with entities
+model Interaction {
+  id           String          @id @default(cuid())
+  entityId     String
+  allocationId String?
+  type         InteractionType
+  score        Int?
+  summary      String
+  nextAction   String?
+  happenedAt   DateTime
+  createdAt    DateTime        @default(now())
+
+  entity     Entity      @relation(fields: [entityId], references: [id], onDelete: Cascade)
+  allocation Allocation? @relation(fields: [allocationId], references: [id], onDelete: SetNull)
+}
+
+/// Note - Polymorphic notes attached to various models
+model Note {
+  id            String   @id @default(cuid())
+  entityId      String?
+  opportunityId String?
+  allocationId  String?
+  body          String
+  createdAt     DateTime @default(now())
+
+  entity      Entity?      @relation(fields: [entityId], references: [id], onDelete: Cascade)
+  opportunity Opportunity? @relation(fields: [opportunityId], references: [id], onDelete: Cascade)
+  allocation  Allocation?  @relation(fields: [allocationId], references: [id], onDelete: Cascade)
+}
+
+/// Document - Documents attached to entities, opportunities, or finance records
+model Document {
+  id              String       @id @default(cuid())
+  entityId        String?
+  opportunityId   String?
+  financeRecordId String?
+  documentType    DocumentType
+  title           String
+  url             String
+  createdAt       DateTime     @default(now())
+
+  entity        Entity?        @relation(fields: [entityId], references: [id], onDelete: Cascade)
+  opportunity   Opportunity?   @relation(fields: [opportunityId], references: [id], onDelete: Cascade)
+  financeRecord FinanceRecord? @relation(fields: [financeRecordId], references: [id], onDelete: Cascade)
+}
+
+/// SignedAgreement - Signed agreements with entities
+model SignedAgreement {
+  id         String    @id @default(cuid())
+  entityId   String
+  title      String
+  signedDate DateTime?
+  url        String?
+  notes      String?
+  createdAt  DateTime  @default(now())
+
+  entity Entity @relation(fields: [entityId], references: [id], onDelete: Cascade)
+}
+
+// =============================================================================
+// OPERATIONS & SYSTEM MODELS
+// =============================================================================
+
+/// Task - Tasks linked to entities, opportunities, or allocations
+model Task {
+  id            String     @id @default(cuid())
+  entityId      String?
+  opportunityId String?
+  allocationId  String?
+  title         String
+  description   String?
+  status        TaskStatus @default(Todo)
+  dueAt         DateTime?
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+
+  entity      Entity?      @relation(fields: [entityId], references: [id], onDelete: Cascade)
+  opportunity Opportunity? @relation(fields: [opportunityId], references: [id], onDelete: Cascade)
+  allocation  Allocation?  @relation(fields: [allocationId], references: [id], onDelete: Cascade)
+}
+
+/// Asset - URLs, domains, landers, feeds, etc.
+model Asset {
+  id           String    @id @default(cuid())
+  entityId     String?
+  allocationId String?
+  type         AssetType
+  label        String
+  url          String
+  createdAt    DateTime  @default(now())
+
+  entity     Entity?     @relation(fields: [entityId], references: [id], onDelete: Cascade)
+  allocation Allocation? @relation(fields: [allocationId], references: [id], onDelete: Cascade)
+}
+
+/// Source - Data import sources
+model Source {
+  id         String     @id @default(cuid())
+  name       String
+  sourceType SourceType
+  createdAt  DateTime   @default(now())
+
+  rawImportRows RawImportRow[]
+}
+
+/// RawImportRow - Raw imported data before processing
+model RawImportRow {
+  id             String       @id @default(cuid())
+  sourceId       String
+  sourceTable    String
+  externalKey    String?
+  rawPayload     String // JSON as TEXT
+  parsedStatus   ParsedStatus @default(Pending)
+  errorMessage   String?
+  mappedEntityId String?
+  createdAt      DateTime     @default(now())
+
+  source       Source  @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+  mappedEntity Entity? @relation(fields: [mappedEntityId], references: [id], onDelete: SetNull)
+}
+
+/// User - System users
 model User {
   id        String   @id @default(cuid())
   email     String   @unique
-  name      String?
+  fullName  String
+  role      UserRole @default(Viewer)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  ownedOpportunities Opportunity[]
+  auditLogs          AuditLog[]
+}
+
+/// AuditLog - System audit trail
+model AuditLog {
+  id          String   @id @default(cuid())
+  actorUserId String?
+  model       String
+  action      String
+  changes     String? // JSON as TEXT
+  createdAt   DateTime @default(now())
+
+  actorUser User? @relation(fields: [actorUserId], references: [id], onDelete: SetNull)
 }
