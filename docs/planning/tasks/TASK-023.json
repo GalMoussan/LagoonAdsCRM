@@ -1,0 +1,18 @@
+{
+  "id": "TASK-023",
+  "title": "Build Allocation detail page",
+  "description": "Allocation detail showing stats, config, parties, linked deal, notes section.",
+  "feature_ref": "F003",
+  "task_type": "fullstack",
+  "complexity": { "score": 5, "tier": "moderate" },
+  "dependencies": ["TASK-022"],
+  "acceptance_criteria": [
+    "Header with feedId and status",
+    "Stats section (revenue, searches, last updated)",
+    "Config section (revshare, manual approval)",
+    "Parties with links to entities",
+    "Linked opportunity with link",
+    "Edit button"
+  ],
+  "suggested_agent": "developer"
+}

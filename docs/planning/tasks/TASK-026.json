@@ -1,0 +1,18 @@
+{
+  "id": "TASK-026",
+  "title": "Build Interaction create/edit/detail pages",
+  "description": "CRUD pages for Interaction. Create form prefills entityId from query param. Detail shows full summary and next action.",
+  "feature_ref": "F004",
+  "task_type": "fullstack",
+  "complexity": { "score": 5, "tier": "moderate" },
+  "dependencies": ["TASK-025"],
+  "acceptance_criteria": [
+    "New form at /interactions/new with ?entityId prefill",
+    "Edit form at /interactions/[id]/edit",
+    "Detail page with type badge, score, summary",
+    "nextAction field prominently displayed",
+    "Linked allocation if present",
+    "happenedAt datetime picker"
+  ],
+  "suggested_agent": "developer"
+}

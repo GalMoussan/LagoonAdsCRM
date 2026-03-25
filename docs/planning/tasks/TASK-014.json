@@ -1,0 +1,17 @@
+{
+  "id": "TASK-014",
+  "title": "Build Partner create form (/partners/new)",
+  "description": "Create entity form with legalName, displayName, entityType, website, country, preferredChannel, complianceStatus, reliabilityScore, opportunityRank, generalNotes. Initial role selection.",
+  "feature_ref": "F002",
+  "task_type": "fullstack",
+  "complexity": { "score": 5, "tier": "moderate" },
+  "dependencies": ["TASK-013"],
+  "acceptance_criteria": [
+    "All entity fields in form",
+    "Role multi-select",
+    "Validation on required fields",
+    "Server Action for creation",
+    "Redirect to detail page on success"
+  ],
+  "suggested_agent": "developer"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "TASK-027",
+  "title": "Build Match Suggestions pages",
+  "description": "List, create, detail pages for MatchSuggestion. Show source/target entities, reason, score, status.",
+  "feature_ref": "F004",
+  "task_type": "fullstack",
+  "complexity": { "score": 5, "tier": "moderate" },
+  "dependencies": ["TASK-005", "TASK-012"],
+  "acceptance_criteria": [
+    "List page at /match-suggestions",
+    "Filter by status (Suggested, Reviewed, Accepted, Rejected)",
+    "Create page at /match-suggestions/new",
+    "Entity selectors for source/target",
+    "Detail page with full info",
+    "Status update inline or via edit"
+  ],
+  "suggested_agent": "developer"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "TASK-011",
+  "title": "Define Prisma schema - Operations & System models",
+  "description": "Create Task, Asset, Source, RawImportRow, User, AuditLog models with remaining enums",
+  "feature_ref": "F001",
+  "task_type": "database",
+  "complexity": { "score": 5, "tier": "moderate" },
+  "dependencies": ["TASK-006"],
+  "acceptance_criteria": [
+    "Task with polymorphic FKs and TaskStatus enum",
+    "Asset with AssetType enum",
+    "Source for import provenance",
+    "RawImportRow with rawPayload TEXT (JSON serialization)",
+    "User with UserRole enum",
+    "AuditLog with changes TEXT (JSON serialization)"
+  ],
+  "suggested_agent": "developer-typescript"
+}

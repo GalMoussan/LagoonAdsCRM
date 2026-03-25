@@ -1,0 +1,17 @@
+{
+  "id": "TASK-007",
+  "title": "Define Prisma schema - Relationship Intel models",
+  "description": "Create Capability, Need, MatchSuggestion, EntityRelationship models with enums (NeedStatus, MatchStatus, RelationshipType)",
+  "feature_ref": "F001",
+  "task_type": "database",
+  "complexity": { "score": 5, "tier": "moderate" },
+  "dependencies": ["TASK-006"],
+  "acceptance_criteria": [
+    "Capability with categoryKey allowlist documented",
+    "Need with needStatus and linkedOpportunityId",
+    "MatchSuggestion with source/target entities",
+    "EntityRelationship with confidenceScore",
+    "All relations to Entity defined"
+  ],
+  "suggested_agent": "developer-typescript"
+}

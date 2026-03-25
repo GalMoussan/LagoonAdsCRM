@@ -1,0 +1,17 @@
+{
+  "id": "TASK-035",
+  "title": "Build Dashboard - Allocation Pipeline Health",
+  "description": "Dashboard widget showing Live + Testing allocations, revenue MTD, last stats update",
+  "feature_ref": "F006",
+  "task_type": "fullstack",
+  "complexity": { "score": 5, "tier": "moderate" },
+  "dependencies": ["TASK-023"],
+  "acceptance_criteria": [
+    "Count of Live allocations",
+    "Count of Testing allocations",
+    "Total revenue MTD",
+    "Average revshare percentage",
+    "Stale stats indicator (> 24h since update)"
+  ],
+  "suggested_agent": "developer"
+}

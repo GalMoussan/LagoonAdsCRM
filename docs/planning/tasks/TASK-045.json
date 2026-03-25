@@ -1,0 +1,16 @@
+{
+  "id": "TASK-045",
+  "title": "Create src/lib/utils.ts with cn helper",
+  "description": "Set up utility file with cn() class name merge helper using clsx and tailwind-merge",
+  "feature_ref": "F001",
+  "task_type": "infrastructure",
+  "complexity": { "score": 1, "tier": "simple" },
+  "dependencies": ["TASK-003"],
+  "acceptance_criteria": [
+    "cn() function exported",
+    "Uses clsx for conditional classes",
+    "Uses tailwind-merge for deduplication",
+    "Works with Tailwind v4"
+  ],
+  "suggested_agent": "developer-typescript"
+}

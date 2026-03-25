@@ -1,0 +1,17 @@
+{
+  "id": "TASK-006",
+  "title": "Define Prisma schema - Identity models",
+  "description": "Create Entity, EntityRole, Contact models with all fields and enums (EntityType, PreferredChannel, ComplianceStatus, RoleType)",
+  "feature_ref": "F001",
+  "task_type": "database",
+  "complexity": { "score": 6, "tier": "moderate" },
+  "dependencies": ["TASK-002"],
+  "acceptance_criteria": [
+    "Entity model with all 15 fields including publisherId/advertiserId",
+    "EntityRole with unique constraint on (entityId, role)",
+    "Contact with isPrimary flag",
+    "All enums defined",
+    "Migration created and applied"
+  ],
+  "suggested_agent": "developer-typescript"
+}

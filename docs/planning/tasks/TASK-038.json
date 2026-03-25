@@ -1,0 +1,17 @@
+{
+  "id": "TASK-038",
+  "title": "Build Dashboard Home Page",
+  "description": "Assemble all dashboard widgets on home page with responsive grid layout",
+  "feature_ref": "F006",
+  "task_type": "frontend",
+  "complexity": { "score": 5, "tier": "moderate" },
+  "dependencies": ["TASK-033", "TASK-034", "TASK-035", "TASK-036", "TASK-037"],
+  "acceptance_criteria": [
+    "Responsive grid layout",
+    "All 5 dashboard widgets displayed",
+    "Quick nav cards to main modules",
+    "Updated description reflecting system scope",
+    "Dark mode compatible"
+  ],
+  "suggested_agent": "developer"
+}

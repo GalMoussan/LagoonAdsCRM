@@ -1,0 +1,16 @@
+{
+  "id": "TASK-028",
+  "title": "Create Server Actions for Signals module",
+  "description": "Build actions.ts for interactions and match suggestions with full CRUD operations",
+  "feature_ref": "F004",
+  "task_type": "backend",
+  "complexity": { "score": 4, "tier": "moderate" },
+  "dependencies": ["TASK-012"],
+  "acceptance_criteria": [
+    "createInteraction, updateInteraction, deleteInteraction",
+    "createMatchSuggestion, updateMatchSuggestion, deleteMatchSuggestion",
+    "Status update action for match suggestions",
+    "Proper revalidatePath calls"
+  ],
+  "suggested_agent": "developer-typescript"
+}

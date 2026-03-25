@@ -1,0 +1,18 @@
+{
+  "id": "TASK-020",
+  "title": "Build Deal detail page with terms and allocations",
+  "description": "Deal detail showing all fields, inline terms management, and Execution Feeds section listing linked allocations with feedId.",
+  "feature_ref": "F003",
+  "task_type": "fullstack",
+  "complexity": { "score": 8, "tier": "complex" },
+  "dependencies": ["TASK-019"],
+  "acceptance_criteria": [
+    "Deal header with all status badges",
+    "Advertiser/Publisher links",
+    "Terms section with add/edit/delete inline",
+    "Execution Feeds section showing allocations",
+    "feedId column in allocations table",
+    "Link to create new allocation with opportunityId prefilled"
+  ],
+  "suggested_agent": "developer"
+}

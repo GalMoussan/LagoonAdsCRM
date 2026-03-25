@@ -1,0 +1,17 @@
+{
+  "id": "TASK-033",
+  "title": "Build Dashboard - Receivables Summary",
+  "description": "Dashboard widget showing who owes money (FinanceRecords: Expected, Action Needed), totals, oldest records",
+  "feature_ref": "F006",
+  "task_type": "fullstack",
+  "complexity": { "score": 6, "tier": "moderate" },
+  "dependencies": ["TASK-031"],
+  "acceptance_criteria": [
+    "Total receivables amount",
+    "List of entities with outstanding amounts",
+    "Oldest unpaid records highlighted",
+    "Link to filtered billing view",
+    "Action Needed count badge"
+  ],
+  "suggested_agent": "developer"
+}

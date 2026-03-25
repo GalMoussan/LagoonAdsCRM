@@ -1,0 +1,22 @@
+{
+  "id": "SPRINT-003",
+  "name": "Partners CRM Module",
+  "goal": "Full CRUD for Entity, Contact, Role, Capability, Need, SignedAgreement",
+  "tasks": [
+    "TASK-017",
+    "TASK-013",
+    "TASK-014",
+    "TASK-015",
+    "TASK-016",
+    "TASK-040"
+  ],
+  "estimated_complexity": 35,
+  "dependencies": { "sprints": ["SPRINT-002"] },
+  "quality_gates": [
+    "Partners list displays entities",
+    "Create partner works",
+    "Detail page shows all sections",
+    "Inline CRUD for child records works",
+    "NeedStatusSelect component functional"
+  ]
+}

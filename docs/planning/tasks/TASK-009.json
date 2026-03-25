@@ -1,0 +1,17 @@
+{
+  "id": "TASK-009",
+  "title": "Define Prisma schema - Finance models",
+  "description": "Create FinanceRecord, FinanceRecordAllocation, FinanceLine models with PaymentStatus enum and threshold logic fields",
+  "feature_ref": "F001",
+  "task_type": "database",
+  "complexity": { "score": 6, "tier": "moderate" },
+  "dependencies": ["TASK-008"],
+  "acceptance_criteria": [
+    "FinanceRecord with recordType discriminator",
+    "PaymentStatus enum (Expected, Received, Allocated, Ready, Paid, OnHold)",
+    "Threshold fields (thresholdReached, overrideThreshold)",
+    "FinanceLine for Finals reconciliation",
+    "FinanceRecordAllocation M2M join with amount split"
+  ],
+  "suggested_agent": "developer-typescript"
+}

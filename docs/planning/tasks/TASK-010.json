@@ -1,0 +1,17 @@
+{
+  "id": "TASK-010",
+  "title": "Define Prisma schema - Communication & Docs models",
+  "description": "Create Interaction, Note, Document, SignedAgreement models with InteractionType and DocumentType enums",
+  "feature_ref": "F001",
+  "task_type": "database",
+  "complexity": { "score": 4, "tier": "moderate" },
+  "dependencies": ["TASK-006"],
+  "acceptance_criteria": [
+    "Interaction with type enum and score field",
+    "Note with polymorphic FKs (entityId, opportunityId, allocationId)",
+    "Document with url pointer (not file storage)",
+    "SignedAgreement for quick deal references",
+    "All relations defined"
+  ],
+  "suggested_agent": "developer-typescript"
+}

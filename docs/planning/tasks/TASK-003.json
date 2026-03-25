@@ -1,0 +1,16 @@
+{
+  "id": "TASK-003",
+  "title": "Install and configure Tailwind CSS v4 + shadcn/ui",
+  "description": "Set up Tailwind v4 with dark mode class-based switching, install shadcn/ui components, configure components.json",
+  "feature_ref": "F007",
+  "task_type": "frontend",
+  "complexity": { "score": 4, "tier": "moderate" },
+  "dependencies": ["TASK-001"],
+  "acceptance_criteria": [
+    "Tailwind v4 configured with @custom-variant dark",
+    "shadcn/ui initialized with components.json",
+    "Button, Card, Input, Select, Badge components installed",
+    "Dark mode toggle functional"
+  ],
+  "suggested_agent": "developer"
+}

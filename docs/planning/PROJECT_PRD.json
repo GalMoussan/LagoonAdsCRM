@@ -1,0 +1,170 @@
+{
+  "version": "1.0",
+  "project_name": "LagoonHub CRM",
+  "created": "2026-03-25",
+  "description": "Local-first operational CRM for LagoonAds affiliate marketing network. Replaces Google Sheets with a structured, typed, queryable system for managing advertisers, publishers, deals, allocations, and billing.",
+  "technology_stack": {
+    "primary_language": "typescript",
+    "backend_framework": "nextjs-app-router",
+    "frontend_framework": "react",
+    "database": "sqlite",
+    "orm": "prisma7-libsql",
+    "ui_library": "shadcn-ui",
+    "styling": "tailwindcss-v4",
+    "package_manager": "npm",
+    "runtime": "nodejs-18+"
+  },
+  "problem_statement": "LagoonAds operates as an affiliate marketing mediator between advertisers (demand) and publishers (supply). Currently using fragmented Google Sheets for partner management, billing, deals, and operations. Need a unified CRM that provides structured data, relationships, and operational visibility.",
+  "solution_overview": "LagoonHub is a local-first CRM with 21 data models covering identity, deals, finance, communication, and operations. Full CRUD UI with dark mode, filterable lists, and relationship tracking.",
+  "users": {
+    "primary": [
+      {
+        "type": "Founder/Operator",
+        "needs": ["Manage partner relationships", "Track deals and allocations", "Monitor billing", "Surface actionable insights"]
+      }
+    ],
+    "secondary": [
+      {
+        "type": "Account Manager",
+        "needs": ["Log interactions", "Track follow-ups", "View partner history"]
+      },
+      {
+        "type": "Finance",
+        "needs": ["Reconcile payments", "Track receivables/payables", "Generate billing reports"]
+      }
+    ]
+  },
+  "features": {
+    "must_have": [
+      {
+        "id": "F001",
+        "name": "Core Schema (21 Models)",
+        "description": "Entity, EntityRole, Contact, Capability, Need, MatchSuggestion, EntityRelationship, Opportunity, OpportunityTerm, Allocation, Interaction, Note, FinanceRecord, FinanceRecordAllocation, FinanceLine, Document, SignedAgreement, Task, Asset, Source, RawImportRow, User, AuditLog",
+        "block": 1
+      },
+      {
+        "id": "F002",
+        "name": "Partners CRM",
+        "description": "Full CRUD for Entity, Contact, EntityRole, Capability, Need, SignedAgreement with filterable list and detail views",
+        "block": 2
+      },
+      {
+        "id": "F003",
+        "name": "Deals and Allocations",
+        "description": "Opportunity CRUD with terms, Allocation CRUD with feedId, execution tracking, party linking",
+        "block": 3
+      },
+      {
+        "id": "F004",
+        "name": "Signals and Relationships",
+        "description": "Interaction log, MatchSuggestion engine, EntityRelationship tracking, per-partner timeline",
+        "block": 4
+      },
+      {
+        "id": "F005",
+        "name": "Billing Core",
+        "description": "FinanceRecord + FinanceLine UI, 8 fixed filters, status machine, linked allocations, attention flags",
+        "block": 5
+      },
+      {
+        "id": "F006",
+        "name": "Dashboards",
+        "description": "Receivables summary, payout queue, allocation health, partner activity, match funnel",
+        "block": 6
+      },
+      {
+        "id": "F007",
+        "name": "LagoonAds Branding",
+        "description": "Brand palette (deep navy, purple CTA, teal accent), Inter font, dark-first design",
+        "block": 0
+      }
+    ],
+    "nice_to_have": [
+      {
+        "id": "F010",
+        "name": "Import Framework",
+        "description": "CSV/XLSX ingestion UI with column mapping and dry-run preview",
+        "block": 7
+      },
+      {
+        "id": "F011",
+        "name": "Task UI",
+        "description": "Full task management with due dates and action center",
+        "block": 11
+      },
+      {
+        "id": "F012",
+        "name": "Authentication",
+        "description": "NextAuth.js with Google OAuth, role-based access",
+        "block": "future"
+      }
+    ]
+  },
+  "data_model": {
+    "models": 21,
+    "enums": 17,
+    "core_principle": "Entity is the root object. Publisher/Advertiser are roles, not tables.",
+    "model_groups": {
+      "identity": ["Entity", "EntityRole", "Contact"],
+      "relationship_intel": ["Capability", "Need", "MatchSuggestion", "EntityRelationship"],
+      "deals": ["Opportunity", "OpportunityTerm", "Allocation"],
+      "finance": ["FinanceRecord", "FinanceRecordAllocation", "FinanceLine"],
+      "communication": ["Interaction", "Note"],
+      "documents": ["Document", "SignedAgreement"],
+      "operations": ["Task", "Asset"],
+      "imports": ["Source", "RawImportRow"],
+      "system": ["User", "AuditLog"]
+    }
+  },
+  "routes": [
+    { "path": "/", "name": "Home", "description": "Dashboard with nav cards and block status" },
+    { "path": "/partners", "name": "Partners", "description": "Filterable entity list" },
+    { "path": "/partners/new", "name": "New Partner", "description": "Create entity form" },
+    { "path": "/partners/[id]", "name": "Partner Profile", "description": "Full CRM profile with inline CRUD" },
+    { "path": "/partners/[id]/edit", "name": "Edit Partner", "description": "Edit entity form" },
+    { "path": "/deals", "name": "Deals", "description": "Opportunity list" },
+    { "path": "/deals/new", "name": "New Deal", "description": "Create opportunity" },
+    { "path": "/deals/[id]", "name": "Deal Detail", "description": "Terms, parties, allocations" },
+    { "path": "/deals/[id]/edit", "name": "Edit Deal", "description": "Edit opportunity" },
+    { "path": "/allocations", "name": "Allocations", "description": "Execution list with feedId" },
+    { "path": "/allocations/new", "name": "New Allocation", "description": "Create allocation" },
+    { "path": "/allocations/[id]", "name": "Allocation Detail", "description": "Stats, config, parties" },
+    { "path": "/allocations/[id]/edit", "name": "Edit Allocation", "description": "Edit with feedId guard" },
+    { "path": "/interactions", "name": "Interactions", "description": "Global log" },
+    { "path": "/interactions/new", "name": "Log Interaction", "description": "Create interaction" },
+    { "path": "/interactions/[id]", "name": "Interaction Detail", "description": "View interaction" },
+    { "path": "/match-suggestions", "name": "Match Suggestions", "description": "Match engine output" },
+    { "path": "/match-suggestions/new", "name": "New Match", "description": "Create suggestion" },
+    { "path": "/match-suggestions/[id]", "name": "Match Detail", "description": "View match" },
+    { "path": "/billing", "name": "Billing", "description": "Finance records with 8 filters" },
+    { "path": "/billing/new", "name": "New Finance Record", "description": "Create payment/payout" },
+    { "path": "/billing/[id]", "name": "Billing Detail", "description": "Status actions, lines, allocations" },
+    { "path": "/billing/[id]/edit", "name": "Edit Finance Record", "description": "Edit all fields" },
+    { "path": "/admin", "name": "Admin", "description": "Read-only DB inspection" }
+  ],
+  "branding": {
+    "colors": {
+      "bg": "#0b1020",
+      "bg2": "#131929",
+      "bg3": "#1a2235",
+      "brand": "#7c5cff",
+      "brand2": "#2de2e6",
+      "text": "#e8eaf0",
+      "text_muted": "#8892a4",
+      "border": "#1e2d45"
+    },
+    "font": "Inter",
+    "theme": "dark-first"
+  },
+  "constraints": {
+    "local_first": true,
+    "zero_infrastructure": true,
+    "type_safe": true
+  },
+  "success_metrics": [
+    "Replace Google Sheets as primary operational tool",
+    "Sub-second page loads",
+    "Full data integrity with Prisma types",
+    "Daily operational visibility via dashboards"
+  ]
+}

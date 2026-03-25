@@ -1,0 +1,20 @@
+{
+  "id": "TASK-029",
+  "title": "Build Billing list page with 8 fixed filters",
+  "description": "FinanceRecord list with 8 filter tabs: All, Incoming, Outgoing, Action Needed, Ready to Pay, Settled, Current Period, Historical",
+  "feature_ref": "F005",
+  "task_type": "fullstack",
+  "complexity": { "score": 7, "tier": "moderate" },
+  "dependencies": ["TASK-005", "TASK-012"],
+  "acceptance_criteria": [
+    "List all finance records",
+    "8 filter tabs working correctly",
+    "recordType badge (Incoming/Outgoing)",
+    "Status badge with colors",
+    "Amount and currency display",
+    "Entity link",
+    "Attention flag indicator",
+    "Period label display"
+  ],
+  "suggested_agent": "developer"
+}

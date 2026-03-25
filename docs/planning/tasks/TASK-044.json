@@ -1,0 +1,16 @@
+{
+  "id": "TASK-044",
+  "title": "Add npm scripts for database operations",
+  "description": "Configure package.json with db:seed, db:studio, db:reset, migrate scripts",
+  "feature_ref": "F001",
+  "task_type": "infrastructure",
+  "complexity": { "score": 2, "tier": "simple" },
+  "dependencies": ["TASK-002"],
+  "acceptance_criteria": [
+    "npm run db:seed works",
+    "npm run db:studio opens Prisma Studio",
+    "npm run db:reset drops and remigrates",
+    "npm run migrate runs migration script"
+  ],
+  "suggested_agent": "developer-typescript"
+}

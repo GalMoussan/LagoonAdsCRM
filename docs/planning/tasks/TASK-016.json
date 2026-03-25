@@ -1,0 +1,17 @@
+{
+  "id": "TASK-016",
+  "title": "Build Partner edit page (/partners/[id]/edit)",
+  "description": "Edit form for entity fields. Server Action with redirect on success.",
+  "feature_ref": "F002",
+  "task_type": "fullstack",
+  "complexity": { "score": 4, "tier": "moderate" },
+  "dependencies": ["TASK-015"],
+  "acceptance_criteria": [
+    "Pre-populated form with current values",
+    "All entity fields editable",
+    "Server Action for update",
+    "Cancel button returns to detail",
+    "Success redirects to detail"
+  ],
+  "suggested_agent": "developer"
+}

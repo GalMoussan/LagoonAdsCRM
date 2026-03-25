@@ -1,0 +1,17 @@
+{
+  "id": "TASK-042",
+  "title": "Add horizontal scroll to all list tables",
+  "description": "Wrap all table elements in overflow-x-auto container. Table has min-width, only table body scrolls horizontally while sidebar stays fixed.",
+  "feature_ref": "F007",
+  "task_type": "frontend",
+  "complexity": { "score": 3, "tier": "simple" },
+  "dependencies": ["TASK-013", "TASK-018", "TASK-021", "TASK-025", "TASK-027", "TASK-029"],
+  "acceptance_criteria": [
+    "All list pages have horizontal scroll container",
+    "Tables have min-width: 1200px",
+    "Sidebar does not scroll with table",
+    "Header stays visible",
+    "Works on mobile viewports"
+  ],
+  "suggested_agent": "developer"
+}

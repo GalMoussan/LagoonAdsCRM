@@ -1,0 +1,18 @@
+{
+  "id": "TASK-022",
+  "title": "Build Allocation create/edit forms with feedId guard",
+  "description": "Create and edit forms for Allocation. Edit form must implement feedId guard: blank field does not clear existing feedId.",
+  "feature_ref": "F003",
+  "task_type": "fullstack",
+  "complexity": { "score": 6, "tier": "moderate" },
+  "dependencies": ["TASK-021"],
+  "acceptance_criteria": [
+    "New allocation form at /allocations/new",
+    "Prefill opportunityId from query param",
+    "Edit form at /allocations/[id]/edit",
+    "feedId field with guard logic in Server Action",
+    "Entity selectors for parties",
+    "Status and revshare fields"
+  ],
+  "suggested_agent": "developer"
+}

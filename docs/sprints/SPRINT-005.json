@@ -1,0 +1,19 @@
+{
+  "id": "SPRINT-005",
+  "name": "Signals and Relationships Module",
+  "goal": "Interaction log, Match Suggestions, and relationship tracking",
+  "tasks": [
+    "TASK-028",
+    "TASK-025",
+    "TASK-026",
+    "TASK-027"
+  ],
+  "estimated_complexity": 19,
+  "dependencies": { "sprints": ["SPRINT-002"] },
+  "quality_gates": [
+    "Interactions list with filters",
+    "Log interaction with entityId prefill",
+    "Match suggestions CRUD",
+    "Status updates work"
+  ]
+}

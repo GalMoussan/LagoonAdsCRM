@@ -1,0 +1,16 @@
+{
+  "id": "TASK-037",
+  "title": "Build Dashboard - Match Funnel",
+  "description": "Dashboard widget showing Suggested -> Accepted -> Converted to Deal conversion funnel",
+  "feature_ref": "F006",
+  "task_type": "fullstack",
+  "complexity": { "score": 4, "tier": "moderate" },
+  "dependencies": ["TASK-027"],
+  "acceptance_criteria": [
+    "Count by status (Suggested, Reviewed, Accepted, Rejected)",
+    "Conversion rate calculation",
+    "Link to filtered match suggestions",
+    "Recent accepted matches list"
+  ],
+  "suggested_agent": "developer"
+}

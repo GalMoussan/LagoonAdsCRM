@@ -1,0 +1,17 @@
+{
+  "id": "TASK-008",
+  "title": "Define Prisma schema - Deals models",
+  "description": "Create Opportunity, OpportunityTerm, Allocation models with enums (OpportunityType, OpportunityStatus, AgreementStatus, ActivityStatus, FinancialStatus, AllocationStatus)",
+  "feature_ref": "F001",
+  "task_type": "database",
+  "complexity": { "score": 7, "tier": "moderate" },
+  "dependencies": ["TASK-006"],
+  "acceptance_criteria": [
+    "Opportunity with 5 status enums and advertiser/publisher relations",
+    "OpportunityTerm for key-value commercial terms",
+    "Allocation with feedId unique constraint",
+    "Stats fields (revenueToday, revenueMTD, searchesMTD)",
+    "externalKey unique constraints for imports"
+  ],
+  "suggested_agent": "developer-typescript"
+}

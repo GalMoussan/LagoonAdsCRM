@@ -1,0 +1,22 @@
+{
+  "id": "SPRINT-007",
+  "name": "Dashboards and Admin",
+  "goal": "Build operational dashboards and admin inspection views",
+  "tasks": [
+    "TASK-033",
+    "TASK-034",
+    "TASK-035",
+    "TASK-036",
+    "TASK-037",
+    "TASK-038",
+    "TASK-039"
+  ],
+  "estimated_complexity": 34,
+  "dependencies": { "sprints": ["SPRINT-003", "SPRINT-004", "SPRINT-005", "SPRINT-006"] },
+  "quality_gates": [
+    "All 5 dashboard widgets render",
+    "Home page shows dashboard grid",
+    "Admin views are read-only",
+    "Data aggregations are correct"
+  ]
+}

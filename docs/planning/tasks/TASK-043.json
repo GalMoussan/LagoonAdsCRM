@@ -1,0 +1,16 @@
+{
+  "id": "TASK-043",
+  "title": "Configure next.config for /opportunities redirect",
+  "description": "Add permanent redirect from /opportunities/* to /deals/* in next.config.ts for backwards compatibility",
+  "feature_ref": "F003",
+  "task_type": "infrastructure",
+  "complexity": { "score": 2, "tier": "simple" },
+  "dependencies": ["TASK-001"],
+  "acceptance_criteria": [
+    "Permanent redirect configured",
+    "/opportunities -> /deals",
+    "/opportunities/new -> /deals/new",
+    "/opportunities/[id] -> /deals/[id]"
+  ],
+  "suggested_agent": "developer-typescript"
+}

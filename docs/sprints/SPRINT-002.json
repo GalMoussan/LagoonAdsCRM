@@ -1,0 +1,22 @@
+{
+  "id": "SPRINT-002",
+  "name": "Data Language & Core Schema",
+  "goal": "Define all 21 Prisma models with 17 enums, create seed data",
+  "tasks": [
+    "TASK-006",
+    "TASK-007",
+    "TASK-008",
+    "TASK-009",
+    "TASK-010",
+    "TASK-011",
+    "TASK-012"
+  ],
+  "estimated_complexity": 37,
+  "dependencies": { "sprints": ["SPRINT-001"] },
+  "quality_gates": [
+    "All migrations apply cleanly",
+    "Prisma generate succeeds",
+    "Seed data loads without errors",
+    "All model relationships valid"
+  ]
+}

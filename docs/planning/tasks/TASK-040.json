@@ -1,0 +1,17 @@
+{
+  "id": "TASK-040",
+  "title": "Create NeedStatusSelect client component",
+  "description": "Build 'use client' component for Need status dropdown with auto-submit on change. Required because Server Components cannot have event handlers.",
+  "feature_ref": "F002",
+  "task_type": "frontend",
+  "complexity": { "score": 3, "tier": "simple" },
+  "dependencies": ["TASK-003"],
+  "acceptance_criteria": [
+    "'use client' directive",
+    "Select dropdown with NeedStatus options",
+    "Auto-submit form on change",
+    "Proper key prop for React",
+    "Works within Server Component parent"
+  ],
+  "suggested_agent": "developer"
+}

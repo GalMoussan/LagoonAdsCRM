@@ -1,0 +1,18 @@
+{
+  "id": "TASK-013",
+  "title": "Build Partners list page (/partners)",
+  "description": "Create filterable list of all entities with search by name, filter by role and compliance status. Server Component with Prisma query.",
+  "feature_ref": "F002",
+  "task_type": "fullstack",
+  "complexity": { "score": 6, "tier": "moderate" },
+  "dependencies": ["TASK-005", "TASK-012"],
+  "acceptance_criteria": [
+    "List all entities with role badges",
+    "Search by legalName/displayName",
+    "Filter by role (Publisher, Advertiser, Lead, etc)",
+    "Filter by complianceStatus",
+    "Link to detail page",
+    "New Partner button"
+  ],
+  "suggested_agent": "developer"
+}

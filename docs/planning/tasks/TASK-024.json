@@ -1,0 +1,17 @@
+{
+  "id": "TASK-024",
+  "title": "Create Server Actions for Deals module",
+  "description": "Build actions.ts for deals with createOpportunity, updateOpportunity, deleteOpportunity, createTerm, updateTerm, deleteTerm, createAllocation, updateAllocation (with feedId guard), deleteAllocation",
+  "feature_ref": "F003",
+  "task_type": "backend",
+  "complexity": { "score": 6, "tier": "moderate" },
+  "dependencies": ["TASK-012"],
+  "acceptance_criteria": [
+    "Opportunity CRUD actions",
+    "OpportunityTerm CRUD actions",
+    "Allocation CRUD actions",
+    "feedId guard in updateAllocation: ...(formData.get('feedId') ? { feedId } : {})",
+    "Proper revalidatePath calls"
+  ],
+  "suggested_agent": "developer-typescript"
+}

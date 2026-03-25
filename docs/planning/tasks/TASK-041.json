@@ -1,0 +1,17 @@
+{
+  "id": "TASK-041",
+  "title": "Create ThemeToggle client component",
+  "description": "Build 'use client' component for dark/light mode toggle with localStorage persistence and no-flash script in layout",
+  "feature_ref": "F007",
+  "task_type": "frontend",
+  "complexity": { "score": 4, "tier": "moderate" },
+  "dependencies": ["TASK-003"],
+  "acceptance_criteria": [
+    "'use client' directive",
+    "Toggle button with sun/moon icons",
+    "localStorage.theme persistence",
+    "document.documentElement.classList.toggle('dark')",
+    "Inline script in layout.tsx for no-flash on load"
+  ],
+  "suggested_agent": "developer"
+}

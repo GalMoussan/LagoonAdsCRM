@@ -1,0 +1,20 @@
+{
+  "id": "SPRINT-006",
+  "name": "Billing Core Module",
+  "goal": "FinanceRecord and FinanceLine UI with 8 filters and status machine",
+  "tasks": [
+    "TASK-032",
+    "TASK-029",
+    "TASK-030",
+    "TASK-031"
+  ],
+  "estimated_complexity": 26,
+  "dependencies": { "sprints": ["SPRINT-002"] },
+  "quality_gates": [
+    "8 filter tabs work correctly",
+    "Status transitions via buttons",
+    "FinanceLine section displays",
+    "Linked allocations section works",
+    "Attention flag toggle works"
+  ]
+}

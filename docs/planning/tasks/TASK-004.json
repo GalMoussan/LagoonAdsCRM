@@ -1,0 +1,16 @@
+{
+  "id": "TASK-004",
+  "title": "Apply LagoonAds brand tokens to globals.css",
+  "description": "Replace default CSS variables with brand palette: bg=#0b1020, brand=#7c5cff, brand2=#2de2e6. Set Inter font. Default to dark mode.",
+  "feature_ref": "F007",
+  "task_type": "frontend",
+  "complexity": { "score": 2, "tier": "simple" },
+  "dependencies": ["TASK-003"],
+  "acceptance_criteria": [
+    "Brand colors applied as CSS variables",
+    "Inter font loaded via Google Fonts",
+    "Dark mode is default",
+    "All shadcn components use brand colors"
+  ],
+  "suggested_agent": "designer"
+}

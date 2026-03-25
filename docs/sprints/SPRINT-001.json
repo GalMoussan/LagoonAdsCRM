@@ -1,0 +1,24 @@
+{
+  "id": "SPRINT-001",
+  "name": "Project Foundation",
+  "goal": "Initialize Next.js project with Prisma 7, Tailwind v4, shadcn/ui, and LagoonAds branding",
+  "tasks": [
+    "TASK-001",
+    "TASK-002",
+    "TASK-003",
+    "TASK-004",
+    "TASK-005",
+    "TASK-041",
+    "TASK-043",
+    "TASK-044",
+    "TASK-045"
+  ],
+  "estimated_complexity": 28,
+  "dependencies": { "sprints": [] },
+  "quality_gates": [
+    "npm run dev starts successfully",
+    "Prisma client generates",
+    "Dark mode toggle works",
+    "Brand colors applied"
+  ]
+}

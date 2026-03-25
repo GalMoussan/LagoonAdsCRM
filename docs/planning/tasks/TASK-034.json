@@ -1,0 +1,17 @@
+{
+  "id": "TASK-034",
+  "title": "Build Dashboard - Payout Queue",
+  "description": "Dashboard widget showing OutgoingPayouts with status=Ready, grouped by partner, with threshold indicators",
+  "feature_ref": "F006",
+  "task_type": "fullstack",
+  "complexity": { "score": 5, "tier": "moderate" },
+  "dependencies": ["TASK-031"],
+  "acceptance_criteria": [
+    "Total ready-to-pay amount",
+    "List by partner with amounts",
+    "Threshold status indicator",
+    "Override threshold option",
+    "Link to payout detail"
+  ],
+  "suggested_agent": "developer"
+}

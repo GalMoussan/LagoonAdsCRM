@@ -1,0 +1,17 @@
+{
+  "id": "TASK-005",
+  "title": "Create app shell layout with fixed sidebar",
+  "description": "Build root layout with fixed sidebar navigation (240px), main content area. Sidebar sticky at 100vh, only main content scrolls. Include ThemeToggle component.",
+  "feature_ref": "F007",
+  "task_type": "frontend",
+  "complexity": { "score": 5, "tier": "moderate" },
+  "dependencies": ["TASK-004"],
+  "acceptance_criteria": [
+    "Sidebar fixed at 240px width, 100vh height",
+    "Main content scrolls independently",
+    "Navigation links to all major routes",
+    "ThemeToggle in sidebar with localStorage persistence",
+    "Active nav item highlighted with brand color"
+  ],
+  "suggested_agent": "developer"
+}

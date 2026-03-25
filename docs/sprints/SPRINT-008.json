@@ -1,0 +1,16 @@
+{
+  "id": "SPRINT-008",
+  "name": "UX Polish and Finalization",
+  "goal": "Apply horizontal scroll fix, final UX polish, and integration testing",
+  "tasks": [
+    "TASK-042"
+  ],
+  "estimated_complexity": 3,
+  "dependencies": { "sprints": ["SPRINT-003", "SPRINT-004", "SPRINT-005", "SPRINT-006"] },
+  "quality_gates": [
+    "Horizontal scroll works on all list pages",
+    "Sidebar stays fixed during scroll",
+    "All routes navigable",
+    "No console errors"
+  ]
+}

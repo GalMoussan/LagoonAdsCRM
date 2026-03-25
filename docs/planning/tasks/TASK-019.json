@@ -1,0 +1,17 @@
+{
+  "id": "TASK-019",
+  "title": "Build Deal create/edit forms",
+  "description": "Create and edit forms for Opportunity with name, type, status fields, advertiser/publisher entity selectors.",
+  "feature_ref": "F003",
+  "task_type": "fullstack",
+  "complexity": { "score": 5, "tier": "moderate" },
+  "dependencies": ["TASK-018"],
+  "acceptance_criteria": [
+    "New deal form at /deals/new",
+    "Edit form at /deals/[id]/edit",
+    "Entity selector dropdowns for parties",
+    "All status enums as select options",
+    "Server Actions for create/update"
+  ],
+  "suggested_agent": "developer"
+}

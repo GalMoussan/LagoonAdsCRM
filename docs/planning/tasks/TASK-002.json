@@ -1,0 +1,17 @@
+{
+  "id": "TASK-002",
+  "title": "Configure Prisma 7 with LibSQL adapter for SQLite",
+  "description": "Install Prisma 7, @prisma/adapter-libsql, @libsql/client. Create prisma.config.ts with adapter setup, src/lib/db.ts with singleton pattern",
+  "feature_ref": "F001",
+  "task_type": "database",
+  "complexity": { "score": 5, "tier": "moderate" },
+  "dependencies": ["TASK-001"],
+  "acceptance_criteria": [
+    "Prisma 7 with WASM client configured",
+    "LibSQL adapter chain working",
+    "dev.db SQLite file created",
+    "Prisma client singleton in src/lib/db.ts",
+    "npx prisma migrate dev works"
+  ],
+  "suggested_agent": "developer-typescript"
+}

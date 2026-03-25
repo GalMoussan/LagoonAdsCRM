@@ -1,0 +1,17 @@
+{
+  "id": "TASK-012",
+  "title": "Create seed data script",
+  "description": "Build prisma/seed.ts with demo data: 4 entities (2 advertisers, 2 publishers), deals, allocations, billing records, interactions",
+  "feature_ref": "F001",
+  "task_type": "database",
+  "complexity": { "score": 4, "tier": "moderate" },
+  "dependencies": ["TASK-011"],
+  "acceptance_criteria": [
+    "4 demo entities with roles and contacts",
+    "Sample opportunities with terms",
+    "Sample allocations with feedIds",
+    "Sample finance records",
+    "npm run db:seed command works"
+  ],
+  "suggested_agent": "developer-typescript"
+}

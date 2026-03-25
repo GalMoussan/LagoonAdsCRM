@@ -1,0 +1,19 @@
+{
+  "id": "TASK-017",
+  "title": "Create Server Actions for Partners module",
+  "description": "Build actions.ts with createEntity, updateEntity, deleteEntity, createContact, updateContact, deleteContact, addRole, removeRole, createCapability, deleteCapability, createNeed, updateNeedStatus, createSignedAgreement",
+  "feature_ref": "F002",
+  "task_type": "backend",
+  "complexity": { "score": 7, "tier": "moderate" },
+  "dependencies": ["TASK-012"],
+  "acceptance_criteria": [
+    "All CRUD actions for Entity",
+    "All CRUD actions for Contact",
+    "Role add/remove actions",
+    "Capability CRUD",
+    "Need CRUD with status update",
+    "SignedAgreement CRUD",
+    "Proper revalidatePath calls"
+  ],
+  "suggested_agent": "developer-typescript"
+}

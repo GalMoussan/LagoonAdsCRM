@@ -1,0 +1,20 @@
+{
+  "id": "TASK-030",
+  "title": "Build Billing create/edit forms",
+  "description": "Create and edit forms for FinanceRecord with all fields including threshold controls and 3 note fields.",
+  "feature_ref": "F005",
+  "task_type": "fullstack",
+  "complexity": { "score": 5, "tier": "moderate" },
+  "dependencies": ["TASK-029"],
+  "acceptance_criteria": [
+    "New form at /billing/new",
+    "recordType selector (IncomingPayment/OutgoingPayout)",
+    "Entity selector",
+    "Amount, currency, periodLabel fields",
+    "Status selector",
+    "Threshold checkboxes",
+    "3 note fields (notes, actionNotes, communicationNotes)",
+    "isAttentionNeeded toggle"
+  ],
+  "suggested_agent": "developer"
+}

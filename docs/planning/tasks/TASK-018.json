@@ -1,0 +1,18 @@
+{
+  "id": "TASK-018",
+  "title": "Build Deals list page (/deals)",
+  "description": "Filterable list of opportunities with status badges, party names, type. Search and filter functionality.",
+  "feature_ref": "F003",
+  "task_type": "fullstack",
+  "complexity": { "score": 5, "tier": "moderate" },
+  "dependencies": ["TASK-005", "TASK-012"],
+  "acceptance_criteria": [
+    "List all opportunities",
+    "Show advertiser/publisher names",
+    "Status and type badges",
+    "Filter by status, type",
+    "Search by name",
+    "Link to detail page"
+  ],
+  "suggested_agent": "developer"
+}

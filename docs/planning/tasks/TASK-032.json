@@ -1,0 +1,18 @@
+{
+  "id": "TASK-032",
+  "title": "Create Server Actions for Billing module",
+  "description": "Build actions.ts with FinanceRecord CRUD, FinanceLine CRUD, FinanceRecordAllocation linking, status machine transitions",
+  "feature_ref": "F005",
+  "task_type": "backend",
+  "complexity": { "score": 6, "tier": "moderate" },
+  "dependencies": ["TASK-012"],
+  "acceptance_criteria": [
+    "createFinanceRecord, updateFinanceRecord, deleteFinanceRecord",
+    "Status transition actions",
+    "createFinanceLine, updateFinanceLine, deleteFinanceLine",
+    "linkAllocation, unlinkAllocation",
+    "toggleAttentionFlag action",
+    "Proper revalidatePath calls"
+  ],
+  "suggested_agent": "developer-typescript"
+}

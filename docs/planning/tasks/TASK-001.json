@@ -1,0 +1,16 @@
+{
+  "id": "TASK-001",
+  "title": "Initialize Next.js 16 project with TypeScript",
+  "description": "Create Next.js App Router project with TypeScript 5+, configure tsconfig, set up src/ directory structure",
+  "feature_ref": "F001",
+  "task_type": "infrastructure",
+  "complexity": { "score": 3, "tier": "simple" },
+  "dependencies": [],
+  "acceptance_criteria": [
+    "Next.js 16 app router initialized",
+    "TypeScript configured with strict mode",
+    "src/app directory structure created",
+    "Development server runs successfully"
+  ],
+  "suggested_agent": "developer-typescript"
+}

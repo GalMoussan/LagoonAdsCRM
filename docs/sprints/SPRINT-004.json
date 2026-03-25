@@ -1,0 +1,23 @@
+{
+  "id": "SPRINT-004",
+  "name": "Deals and Allocations Module",
+  "goal": "Full CRUD for Opportunity, OpportunityTerm, Allocation with feedId handling",
+  "tasks": [
+    "TASK-024",
+    "TASK-018",
+    "TASK-019",
+    "TASK-020",
+    "TASK-021",
+    "TASK-022",
+    "TASK-023"
+  ],
+  "estimated_complexity": 40,
+  "dependencies": { "sprints": ["SPRINT-002"] },
+  "quality_gates": [
+    "Deals list works with filters",
+    "Deal detail shows terms and allocations",
+    "Allocations list shows feedId",
+    "feedId guard in updateAllocation works",
+    "opportunityId prefill works"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "TASK-039",
+  "title": "Build Admin inspection views",
+  "description": "Read-only admin views for database inspection: /admin, /admin/entities, /admin/allocations, /admin/finance",
+  "feature_ref": "F001",
+  "task_type": "fullstack",
+  "complexity": { "score": 4, "tier": "moderate" },
+  "dependencies": ["TASK-012"],
+  "acceptance_criteria": [
+    "Admin index page with links",
+    "Entity count and sample data",
+    "Allocation stats view",
+    "Finance totals view",
+    "Read-only (no edit actions)"
+  ],
+  "suggested_agent": "developer"
+}

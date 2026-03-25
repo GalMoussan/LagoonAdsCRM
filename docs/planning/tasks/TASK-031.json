@@ -1,0 +1,20 @@
+{
+  "id": "TASK-031",
+  "title": "Build Billing detail page with status actions",
+  "description": "Detail page with quick status action buttons, attention flag, Finance Lines section, linked allocations via FinanceRecordAllocation",
+  "feature_ref": "F005",
+  "task_type": "fullstack",
+  "complexity": { "score": 8, "tier": "complex" },
+  "dependencies": ["TASK-030"],
+  "acceptance_criteria": [
+    "Header with amount, status, recordType",
+    "Quick status transition buttons",
+    "Attention flag with toggle",
+    "3 note fields displayed",
+    "Finance Lines section (if any)",
+    "Linked Allocations section via join table",
+    "Entity link",
+    "Threshold status display"
+  ],
+  "suggested_agent": "developer"
+}

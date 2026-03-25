@@ -1,0 +1,20 @@
+{
+  "id": "TASK-015",
+  "title": "Build Partner detail page (/partners/[id])",
+  "description": "Full CRM profile with all sections: header info, contacts list, roles, capabilities, needs, signed agreements, interactions timeline. Inline CRUD for child records.",
+  "feature_ref": "F002",
+  "task_type": "fullstack",
+  "complexity": { "score": 10, "tier": "complex" },
+  "dependencies": ["TASK-014"],
+  "acceptance_criteria": [
+    "Entity header with all fields",
+    "Contacts section with add/edit/delete",
+    "Roles section with add/remove",
+    "Capabilities section with inline add",
+    "Needs section with status dropdown (Client Component)",
+    "SignedAgreements section",
+    "Recent interactions timeline",
+    "Edit button linking to edit page"
+  ],
+  "suggested_agent": "developer"
+}

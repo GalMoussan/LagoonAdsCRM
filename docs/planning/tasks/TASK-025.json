@@ -1,0 +1,19 @@
+{
+  "id": "TASK-025",
+  "title": "Build Interactions list page (/interactions)",
+  "description": "Global filterable log of interactions with type badges, score, entity links. Filter by type and score.",
+  "feature_ref": "F004",
+  "task_type": "fullstack",
+  "complexity": { "score": 5, "tier": "moderate" },
+  "dependencies": ["TASK-005", "TASK-012"],
+  "acceptance_criteria": [
+    "List all interactions",
+    "Type badge (Call, Meeting, Warning, etc)",
+    "Score display (1-5)",
+    "Entity link",
+    "Filter by type",
+    "Filter by score range",
+    "Date/time display"
+  ],
+  "suggested_agent": "developer"
+}
