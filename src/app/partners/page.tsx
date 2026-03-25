@@ -142,9 +142,10 @@ export default async function PartnersPage({ searchParams }: PartnersPageProps) 
 
       {/* Partners Table */}
       <div className="rounded-lg border border-border bg-background-tertiary overflow-hidden">
-        <table className="w-full">
-          <thead>
-            <tr className="border-b border-border bg-background-secondary">
+        <div className="overflow-x-auto">
+          <table className="min-w-[1200px] w-full">
+            <thead className="sticky top-0 z-10 bg-background-secondary">
+              <tr className="border-b border-border">
               <th className="px-4 py-3 text-left text-sm font-medium text-foreground-muted">
                 Name
               </th>
@@ -234,6 +235,7 @@ export default async function PartnersPage({ searchParams }: PartnersPageProps) 
             )}
           </tbody>
         </table>
+        </div>
       </div>
 
       {/* Results count */}

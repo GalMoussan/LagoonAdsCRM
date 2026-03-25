@@ -142,9 +142,10 @@ export default async function DealsPage({ searchParams }: DealsPageProps) {
 
       {/* Deals Table */}
       <div className="rounded-lg border border-border bg-background-tertiary overflow-hidden">
-        <table className="w-full">
-          <thead className="bg-background-secondary">
-            <tr>
+        <div className="overflow-x-auto">
+          <table className="min-w-[1200px] w-full">
+            <thead className="sticky top-0 z-10 bg-background-secondary">
+              <tr>
               <th className="px-4 py-3 text-left text-sm font-medium text-foreground-muted">
                 Name
               </th>
@@ -231,6 +232,7 @@ export default async function DealsPage({ searchParams }: DealsPageProps) {
             )}
           </tbody>
         </table>
+        </div>
       </div>
     </div>
   );

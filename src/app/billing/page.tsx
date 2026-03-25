@@ -117,8 +117,8 @@ export default async function BillingListPage({ searchParams }: PageProps) {
             </div>
           ) : (
             <div className="overflow-x-auto">
-              <table className="w-full">
-                <thead>
+              <table className="min-w-[1200px] w-full">
+                <thead className="sticky top-0 z-10 bg-background-secondary">
                   <tr className="border-b border-border">
                     <th className="text-left py-3 px-4 text-sm font-medium text-foreground-muted">
                       Type
